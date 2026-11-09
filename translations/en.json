@@ -1,0 +1,172 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "The password of your LetPot account."
+        },
+        "description": "The LetPot integration needs to re-authenticate your account {email}."
+      },
+      "user": {
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "The email address of your LetPot account.",
+          "password": "The password of your LetPot account."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "low_nutrients": {
+        "name": "Low nutrients"
+      },
+      "low_water": {
+        "name": "Low water"
+      },
+      "pump": {
+        "name": "Pump running"
+      },
+      "pump_error": {
+        "name": "Pump error"
+      },
+      "refill_error": {
+        "name": "Refill error"
+      }
+    },
+    "number": {
+      "light_brightness": {
+        "name": "Light brightness"
+      },
+      "plant_days": {
+        "name": "Plants age"
+      },
+      "manual_duration": {
+        "name": "Manual watering duration"
+      },
+      "cycle_frequency": {
+        "name": "Cycle frequency"
+      },
+      "cycle_duration": {
+        "name": "Cycle duration"
+      },
+      "cycle_work_interval": {
+        "name": "Cycle work interval"
+      },
+      "cycle_rest_interval": {
+        "name": "Cycle rest interval"
+      }
+    },
+    "select": {
+      "display_temperature_unit": {
+        "name": "Temperature unit on display",
+        "state": {
+          "celsius": "Celsius",
+          "fahrenheit": "Fahrenheit"
+        }
+      },
+      "light_brightness": {
+        "name": "Light brightness",
+        "state": {
+          "high": "High",
+          "low": "Low"
+        }
+      },
+      "light_mode": {
+        "name": "Light mode",
+        "state": {
+          "flower": "Fruits/Flowers",
+          "vegetable": "Veggies/Herbs"
+        }
+      },
+      "cycle_mode": {
+        "name": "Cycle mode",
+        "state": {
+          "continuous": "Continuous",
+          "intermittent": "Intermittent"
+        }
+      }
+    },
+    "sensor": {
+      "water_level": {
+        "name": "Water level"
+      },
+      "next_watering": {
+        "name": "Next watering"
+      },
+      "last_watering": {
+        "name": "Last watering"
+      },
+      "watering_end": {
+        "name": "Watering ends"
+      },
+      "last_watering_reason": {
+        "name": "Last watering reason",
+        "state": {
+          "no_run": "Never run",
+          "interrupted": "Interrupted",
+          "manual": "Manual",
+          "cycle": "Cycle",
+          "scheduled": "Scheduled"
+        }
+      }
+    },
+    "switch": {
+      "alarm_sound": {
+        "name": "Alarm sound"
+      },
+      "auto_mode": {
+        "name": "Auto mode"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "pump_cycling": {
+        "name": "Pump cycling"
+      },
+      "pump": {
+        "name": "Pump"
+      },
+      "pump_cycle": {
+        "name": "Cycle watering"
+      },
+      "dry_run_protection": {
+        "name": "Dry-run protection"
+      }
+    },
+    "time": {
+      "light_schedule_end": {
+        "name": "Light off"
+      },
+      "light_schedule_start": {
+        "name": "Light on"
+      }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "An error occurred while communicating with the LetPot device: {exception}"
+    },
+    "unknown_error": {
+      "message": "An unknown error occurred while communicating with the LetPot device: {exception}"
+    },
+    "dry_run_blocked": {
+      "message": "The device reports low water, so watering was not started. Refill the tank, or turn off Dry-run protection to override."
+    }
+  }
+}

@@ -90,8 +90,20 @@ The regression checks use the pinned device library and do not connect to a devi
 ```sh
 python -m pip install 'letpot==0.7.0'
 python -m unittest -v test_protocol.py
+python -m unittest -v test_safety.py
 python -m unittest -v tools.test_repair_manual_duration
 ```
+
+## Watering entities and dry-run protection
+
+Besides the pump switch and running sensor, watering systems get a **Cycle watering** switch, numbers for manual duration, cycle frequency, cycle duration and work/rest intervals, a **Cycle mode** select, next/last/ending watering timestamps and a last-watering-reason sensor.
+
+**Dry-run protection** (config switch, on by default) uses the device's low-water flag (the **Low water** binary sensor):
+- Turning on the pump or cycle switch is refused while low water is reported.
+- If the device reports low water while the pump is running, the component sends a stop (and switches the cycle off if the cycle started the run). This also catches runs started by the device's own cycle or schedule, but only after the status update arrives (about a second), and it cannot stop the firmware from starting them.
+- If the low-water flag is unknown, nothing is blocked. If your tank sensor misreports, turn the switch off.
+
+The low-water bit comes from reverse engineering and has not been confirmed on every model or firmware, so do not rely on it as your only protection. Keep the intake submerged and consider a physical float switch.
 
 ## Recommended Setup (Timers and Scheduling)
 

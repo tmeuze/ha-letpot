@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Add dry-run protection for watering systems: starting the pump or cycle is refused while the device reports low water, and a pump that is running when low water is reported is stopped (cycle watering is also switched off if the cycle started the run). Controlled by a "Dry-run protection" config switch (on by default). Pure policy lives in `safety.py` with offline tests in `test_safety.py`.
+- Enable the "Low water" binary sensor by default for watering systems.
+- Add watering entities: cycle watering switch; manual duration, cycle frequency, cycle duration and work/rest interval numbers; cycle mode select; next/last/ending watering timestamp sensors; last watering reason sensor.
+- Add `translations/en.json` so entity names resolve for a custom component.
+- Add the missing `Callable`/`Coroutine` imports in `switch.py` (latent on Python 3.14, which defers annotation evaluation).
+
 ## Recovery documentation (after 1.0.1)
 
 - Add step-by-step recovery for a device with a stored manual duration of zero.
