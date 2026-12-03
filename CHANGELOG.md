@@ -6,7 +6,7 @@ This file starts where this repository does, at [HSTEP's initial commit](https:/
 
 ## Unreleased
 
-- **Docs**: Rebuilt this changelog with a type, a commit link and a reason for each entry, so a reader can check what changed and why. (this change)
+- **Docs**: Rebuilt this changelog with a type, a commit link and a reason for each entry, so a reader can check what changed and why. ([`a0feccc`](https://github.com/tmeuze/ha-letpot/commit/a0feccc))
 
 ## [1.2.2] - 2026-11-26 (reconstructed from git history)
 
